@@ -1,8 +1,50 @@
 {
-  "generado": "",
-  "hitoActual": null,
-  "hitos": [],
+  "generado": "2026-12-21T22:16Z",
+  "hitoActual": "01-autenticacion",
+  "hitos": [
+    "01-autenticacion",
+    "02-firma",
+    "03-verificacion",
+    "04-code-review",
+    "05-entrega-final"
+  ],
   "clasificacion": [],
-  "avance": [],
-  "sinEvaluable": []
+  "avance": [
+    {
+      "id": "LIMPIA-01",
+      "hitos": [
+        {
+          "hito": "01-autenticacion",
+          "estado": "no_evaluable",
+          "nota": null
+        },
+        {
+          "hito": "02-firma",
+          "estado": "pendiente",
+          "nota": null
+        },
+        {
+          "hito": "03-verificacion",
+          "estado": "pendiente",
+          "nota": null
+        },
+        {
+          "hito": "04-code-review",
+          "estado": "pendiente",
+          "nota": null
+        },
+        {
+          "hito": "05-entrega-final",
+          "estado": "pendiente",
+          "nota": null
+        }
+      ]
+    }
+  ],
+  "sinEvaluable": [
+    {
+      "id": "LIMPIA-01",
+      "ultimoHito": "01-autenticacion"
+    }
+  ]
 }
