@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clasificación · Firma digital con IA</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d232b; --muted:#667085; --line:#e2e6ec; --ok:#1f8a4c; --pend:#d0d5dd; --warn:#b54708; --acc:#2a5bd7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--ink); color:#fff; padding:20px 28px; }
+  header h1 { margin:0; font-size:20px; font-weight:600; }
+  header p { margin:4px 0 0; color:#c9d1db; font-size:13px; }
+  main { max-width:1100px; margin:0 auto; padding:24px 20px 48px; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; min-width:150px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:12px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:18px; overflow-x:auto; }
+  h2 { font-size:15px; margin:0 0 12px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+  th { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .pos { font-weight:700; }
+  .pos.top { color:var(--acc); }
+  .delta-up { color:var(--ok); } .delta-down { color:var(--warn); }
+  .steps { display:flex; gap:4px; }
+  .step { width:44px; height:26px; border-radius:6px; background:var(--pend); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; font-weight:600; }
+  .step.evaluado { background:var(--ok); }
+  .step.no_evaluable { background:var(--warn); }
+  .legend { color:var(--muted); font-size:12px; margin-top:10px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin:0 4px 0 12px; vertical-align:-1px; }
+  .vacio { color:var(--muted); padding:20px 0; text-align:center; }
+  .error { color:var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Clasificación · Firma digital con IA</h1>
+  <p id="actualizado">Cargando…</p>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b id="n-part">–</b><span>Participantes</span></div>
+    <div class="stat"><b id="n-eval">–</b><span>Evaluaciones</span></div>
+    <div class="stat"><b id="hito-actual">–</b><span>Hito más reciente</span></div>
+  </div>
+
+  <section>
+    <h2>Clasificación</h2>
+    <div id="tabla-clasificacion"><p class="vacio">Cargando…</p></div>
+  </section>
+
+  <section>
+    <h2>Avance por hito</h2>
+    <div id="tabla-avance"><p class="vacio">Cargando…</p></div>
+    <p class="legend">
+      <i style="background:var(--ok)"></i>evaluado
+      <i style="background:var(--warn)"></i>no evaluable
+      <i style="background:var(--pend)"></i>pendiente
+    </p>
+  </section>
+
+  <section id="sin-evaluable" hidden>
+    <h2>Sin evaluación evaluable</h2>
+    <div id="tabla-sin"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // Todo el contenido se escribe con textContent: los datos nunca se interpretan como HTML.
+  function el(tag, attrs, texto) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (texto !== undefined && texto !== null) n.textContent = String(texto);
+    return n;
+  }
+  function vacio(contenedor, mensaje) {
+    contenedor.replaceChildren(el("p", { "class": "vacio" }, mensaje));
+  }
+  function nota(v) {
+    return typeof v === "number" ? v.toFixed(1) : "—";
+  }
+  function cambio(v) {
+    if (typeof v !== "number") return { texto: "—", clase: "" };
+    var s = (v > 0 ? "+" : "") + v.toFixed(1);
+    if (Math.abs(v) < 0.05) s = "0.0";
+    return { texto: s, clase: v > 0.04 ? "delta-up" : v < -0.04 ? "delta-down" : "" };
+  }
+
+  function pintarClasificacion(datos, contenedor) {
+    if (!datos.clasificacion || datos.clasificacion.length === 0) {
+      vacio(contenedor, "Todavía no hay evaluaciones evaluables.");
+      return;
+    }
+    var tabla = el("table"), cabecera = el("tr");
+    var columnasNumericas = [3, 4, 5, 6, 7, 8];
+    ["Pos.", "Participante", "Hito", "Nota final", "Hito anterior", "Cambio", "Eficacia", "Riesgos", "Penal."].forEach(function (t, i) {
+      cabecera.appendChild(el("th", { "class": columnasNumericas.indexOf(i) >= 0 ? "num" : "" }, t));
+    });
+    var thead = el("thead"); thead.appendChild(cabecera); tabla.appendChild(thead);
+    var tbody = el("tbody");
+    datos.clasificacion.forEach(function (f) {
+      var tr = el("tr");
+      var c = cambio(f.cambio);
+      tr.appendChild(el("td", { "class": "pos" + (f.posicion === 1 ? " top" : "") }, f.posicion));
+      tr.appendChild(el("td", null, f.id));
+      tr.appendChild(el("td", null, f.hito));
+      tr.appendChild(el("td", { "class": "num" }, nota(f.notaFinal)));
+      tr.appendChild(el("td", { "class": "num" }, nota(f.notaAnterior)));
+      tr.appendChild(el("td", { "class": "num " + c.clase }, c.texto));
+      tr.appendChild(el("td", { "class": "num" }, nota(f.eficacia)));
+      tr.appendChild(el("td", { "class": "num" }, f.riesgos > 0 ? "⚠ " + f.riesgos : "0"));
+      tr.appendChild(el("td", { "class": "num" }, f.penalizaciones));
+      tbody.appendChild(tr);
+    });
+    tabla.appendChild(tbody);
+    contenedor.replaceChildren(tabla);
+  }
+
+  function pintarAvance(datos, contenedor) {
+    if (!datos.avance || datos.avance.length === 0) {
+      vacio(contenedor, "Todavía no hay participantes con evaluaciones.");
+      return;
+    }
+    var tabla = el("table"), tr0 = el("tr");
+    tr0.appendChild(el("th", null, "Participante"));
+    datos.hitos.forEach(function (h) { tr0.appendChild(el("th", null, h)); });
+    var thead = el("thead"); thead.appendChild(tr0); tabla.appendChild(thead);
+    var tbody = el("tbody");
+    datos.avance.forEach(function (p) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, p.id));
+      var td = el("td");
+      var pasos = el("div", { "class": "steps" });
+      p.hitos.forEach(function (h) {
+        var titulo = h.hito + ": " + (h.estado === "evaluado" ? "nota " + nota(h.nota) : h.estado === "no_evaluable" ? "no evaluable" : "pendiente");
+        var paso = el("div", { "class": "step " + h.estado, title: titulo }, h.estado === "evaluado" ? nota(h.nota) : h.estado === "no_evaluable" ? "✕" : "");
+        pasos.appendChild(paso);
+      });
+      td.appendChild(pasos);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+    tabla.appendChild(tbody);
+    contenedor.replaceChildren(tabla);
+  }
+
+  function pintarSinEvaluable(datos) {
+    if (!datos.sinEvaluable || datos.sinEvaluable.length === 0) return;
+    var seccion = document.getElementById("sin-evaluable");
+    var tabla = el("table"), tr0 = el("tr");
+    tr0.appendChild(el("th", null, "Participante"));
+    tr0.appendChild(el("th", null, "Último hito evaluado"));
+    var thead = el("thead"); thead.appendChild(tr0); tabla.appendChild(thead);
+    var tbody = el("tbody");
+    datos.sinEvaluable.forEach(function (p) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, p.id));
+      tr.appendChild(el("td", null, p.ultimoHito));
+      tbody.appendChild(tr);
+    });
+    tabla.appendChild(tbody);
+    document.getElementById("tabla-sin").replaceChildren(tabla);
+    seccion.hidden = false;
+  }
+
+  function cargar() {
+    fetch("datos.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (datos) {
+        document.getElementById("actualizado").textContent = "Actualizado: " + datos.generado + " (UTC)";
+        document.getElementById("n-part").textContent = (datos.avance || []).length;
+        var evaluaciones = 0;
+        (datos.avance || []).forEach(function (p) {
+          p.hitos.forEach(function (h) { if (h.estado !== "pendiente") evaluaciones++; });
+        });
+        document.getElementById("n-eval").textContent = evaluaciones;
+        document.getElementById("hito-actual").textContent = datos.hitoActual || "–";
+        pintarClasificacion(datos, document.getElementById("tabla-clasificacion"));
+        pintarAvance(datos, document.getElementById("tabla-avance"));
+        pintarSinEvaluable(datos);
+      })
+      .catch(function () {
+        document.getElementById("actualizado").textContent = "No se pudo cargar datos.json.";
+        document.getElementById("actualizado").className = "error";
+        vacio(document.getElementById("tabla-clasificacion"), "Todavía no hay datos publicados.");
+        vacio(document.getElementById("tabla-avance"), "Todavía no hay datos publicados.");
+      });
+  }
+
+  // Se recarga sola cada minuto para ver el avance sin tocar la página.
+  // cache: "no-store" evita que el navegador muestre datos viejos.
+  cargar();
+  setInterval(cargar, 60 * 1000);
+})();
+</script>
+</body>
+</html>
