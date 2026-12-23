@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-23T20:23Z",
+  "generado": "2026-12-23T20:43Z",
   "hitoActual": "01-autenticacion",
   "hitos": [
     "01-autenticacion",
@@ -17,7 +17,7 @@
       "notaAnterior": null,
       "cambio": null,
       "eficacia": 4,
-      "riesgos": 2,
+      "riesgos": 1,
       "penalizaciones": 0
     }
   ],
