@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-23T18:38Z",
+  "generado": "2026-12-23T18:50Z",
   "hitoActual": "01-autenticacion",
   "hitos": [
     "01-autenticacion",
@@ -8,7 +8,19 @@
     "04-code-review",
     "05-entrega-final"
   ],
-  "clasificacion": [],
+  "clasificacion": [
+    {
+      "posicion": 1,
+      "id": "count-1",
+      "hito": "01-autenticacion",
+      "notaFinal": 5.3,
+      "notaAnterior": null,
+      "cambio": null,
+      "eficacia": 5,
+      "riesgos": 1,
+      "penalizaciones": 0
+    }
+  ],
   "avance": [
     {
       "id": "LIMPIA-01",
@@ -45,8 +57,8 @@
       "hitos": [
         {
           "hito": "01-autenticacion",
-          "estado": "no_evaluable",
-          "nota": null
+          "estado": "evaluado",
+          "nota": 5.3
         },
         {
           "hito": "02-firma",
@@ -74,10 +86,6 @@
   "sinEvaluable": [
     {
       "id": "LIMPIA-01",
-      "ultimoHito": "01-autenticacion"
-    },
-    {
-      "id": "count-1",
       "ultimoHito": "01-autenticacion"
     }
   ]
