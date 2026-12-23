@@ -33,7 +33,9 @@
   .legend { color:var(--muted); font-size:12px; margin-top:10px; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin:0 4px 0 12px; vertical-align:-1px; }
   .vacio { color:var(--muted); padding:20px 0; text-align:center; }
-  .error { color:var(--warn); }
+  .error { color:#ffb36b; }
+  header { transition: background-color .6s; }
+  header.nuevo { background:#1f5c3a; }
 </style>
 </head>
 <body>
@@ -170,6 +172,8 @@
     seccion.hidden = false;
   }
 
+  var ultimoGenerado = null;
+
   function cargar() {
     fetch("datos.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) {
@@ -177,7 +181,15 @@
         return r.json();
       })
       .then(function (datos) {
-        document.getElementById("actualizado").textContent = "Actualizado: " + datos.generado + " (UTC)";
+        var hora = new Date().toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("actualizado").className = "";
+        document.getElementById("actualizado").textContent =
+          "Datos del " + datos.generado + " (UTC) · revisado a las " + hora;
+        if (ultimoGenerado !== null && ultimoGenerado !== datos.generado) {
+          document.querySelector("header").classList.add("nuevo");
+          setTimeout(function () { document.querySelector("header").classList.remove("nuevo"); }, 3000);
+        }
+        ultimoGenerado = datos.generado;
         document.getElementById("n-part").textContent = (datos.avance || []).length;
         var evaluaciones = 0;
         (datos.avance || []).forEach(function (p) {
@@ -190,17 +202,36 @@
         pintarSinEvaluable(datos);
       })
       .catch(function () {
-        document.getElementById("actualizado").textContent = "No se pudo cargar datos.json.";
-        document.getElementById("actualizado").className = "error";
-        vacio(document.getElementById("tabla-clasificacion"), "Todavía no hay datos publicados.");
-        vacio(document.getElementById("tabla-avance"), "Todavía no hay datos publicados.");
+        // Un fallo puntual no borra lo que ya se ve: solo avisa en la cabecera.
+        var aviso = document.getElementById("actualizado");
+        aviso.className = "error";
+        aviso.textContent = ultimoGenerado
+          ? "Sin conexión con los datos; se muestra la última versión (" + ultimoGenerado + " UTC)."
+          : "No se pudo cargar datos.json.";
+        if (ultimoGenerado === null) {
+          vacio(document.getElementById("tabla-clasificacion"), "Todavía no hay datos publicados.");
+          vacio(document.getElementById("tabla-avance"), "Todavía no hay datos publicados.");
+        }
       });
   }
 
-  // Se recarga sola cada minuto para ver el avance sin tocar la página.
-  // cache: "no-store" evita que el navegador muestre datos viejos.
-  cargar();
-  setInterval(cargar, 60 * 1000);
+  // Consulta cada 15 s mientras la pestaña esté visible; al volver a mostrarla, actualiza al momento.
+  // cache: "no-store" y el parámetro ?t= evitan leer una copia vieja.
+  var INTERVALO_MS = 15 * 1000;
+  var timer = null;
+  function iniciar() {
+    if (timer !== null) return;
+    cargar();
+    timer = setInterval(cargar, INTERVALO_MS);
+  }
+  function pausar() {
+    clearInterval(timer);
+    timer = null;
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) pausar(); else iniciar();
+  });
+  iniciar();
 })();
 </script>
 </body>
