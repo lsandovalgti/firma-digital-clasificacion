@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-23T22:50Z",
+  "generado": "2026-12-23T23:14Z",
   "hitoActual": "01-autenticacion",
   "hitos": [
     "01-autenticacion",
@@ -13,11 +13,11 @@
       "posicion": 1,
       "id": "count-1",
       "hito": "01-autenticacion",
-      "notaFinal": 4.3,
+      "notaFinal": 4.5,
       "notaAnterior": null,
       "cambio": null,
       "eficacia": 3,
-      "riesgos": 2,
+      "riesgos": 1,
       "penalizaciones": 0
     }
   ],
@@ -58,7 +58,7 @@
         {
           "hito": "01-autenticacion",
           "estado": "evaluado",
-          "nota": 4.3
+          "nota": 4.5
         },
         {
           "hito": "02-firma",
