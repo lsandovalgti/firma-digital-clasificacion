@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-23T23:14Z",
+  "generado": "2026-12-28T01:26Z",
   "hitoActual": "01-autenticacion",
   "hitos": [
     "01-autenticacion",
@@ -11,6 +11,17 @@
   "clasificacion": [
     {
       "posicion": 1,
+      "id": "lsandovalgti",
+      "hito": "01-autenticacion",
+      "notaFinal": 4.8,
+      "notaAnterior": null,
+      "cambio": null,
+      "eficacia": 4,
+      "riesgos": 1,
+      "penalizaciones": 0
+    },
+    {
+      "posicion": 2,
       "id": "count-1",
       "hito": "01-autenticacion",
       "notaFinal": 4.5,
@@ -59,6 +70,36 @@
           "hito": "01-autenticacion",
           "estado": "evaluado",
           "nota": 4.5
+        },
+        {
+          "hito": "02-firma",
+          "estado": "pendiente",
+          "nota": null
+        },
+        {
+          "hito": "03-verificacion",
+          "estado": "pendiente",
+          "nota": null
+        },
+        {
+          "hito": "04-code-review",
+          "estado": "pendiente",
+          "nota": null
+        },
+        {
+          "hito": "05-entrega-final",
+          "estado": "pendiente",
+          "nota": null
+        }
+      ]
+    },
+    {
+      "id": "lsandovalgti",
+      "hitos": [
+        {
+          "hito": "01-autenticacion",
+          "estado": "evaluado",
+          "nota": 4.8
         },
         {
           "hito": "02-firma",
