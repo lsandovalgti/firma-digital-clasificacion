@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-28T02:56Z",
-  "hitoActual": "01-autenticacion",
+  "generado": "2026-12-28T03:05Z",
+  "hitoActual": null,
   "hitos": [
     "01-autenticacion",
     "02-firma",
@@ -8,126 +8,8 @@
     "04-code-review",
     "05-entrega-final"
   ],
-  "clasificacion": [
-    {
-      "posicion": 1,
-      "id": "count-1",
-      "hito": "01-autenticacion",
-      "notaFinal": 6.3,
-      "notaAnterior": null,
-      "cambio": null,
-      "eficacia": 6.4,
-      "riesgos": 1,
-      "penalizaciones": 0
-    },
-    {
-      "posicion": 1,
-      "id": "lsandovalgti",
-      "hito": "01-autenticacion",
-      "notaFinal": 6.3,
-      "notaAnterior": null,
-      "cambio": null,
-      "eficacia": 6.4,
-      "riesgos": 1,
-      "penalizaciones": 0
-    }
-  ],
-  "avance": [
-    {
-      "id": "LIMPIA-01",
-      "hitos": [
-        {
-          "hito": "01-autenticacion",
-          "estado": "descalificada",
-          "nota": null
-        },
-        {
-          "hito": "02-firma",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "03-verificacion",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "04-code-review",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "05-entrega-final",
-          "estado": "pendiente",
-          "nota": null
-        }
-      ]
-    },
-    {
-      "id": "count-1",
-      "hitos": [
-        {
-          "hito": "01-autenticacion",
-          "estado": "evaluado",
-          "nota": 6.3
-        },
-        {
-          "hito": "02-firma",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "03-verificacion",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "04-code-review",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "05-entrega-final",
-          "estado": "pendiente",
-          "nota": null
-        }
-      ]
-    },
-    {
-      "id": "lsandovalgti",
-      "hitos": [
-        {
-          "hito": "01-autenticacion",
-          "estado": "evaluado",
-          "nota": 6.3
-        },
-        {
-          "hito": "02-firma",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "03-verificacion",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "04-code-review",
-          "estado": "pendiente",
-          "nota": null
-        },
-        {
-          "hito": "05-entrega-final",
-          "estado": "pendiente",
-          "nota": null
-        }
-      ]
-    }
-  ],
+  "clasificacion": [],
+  "avance": [],
   "sinEvaluable": [],
-  "descalificados": [
-    {
-      "id": "LIMPIA-01"
-    }
-  ]
+  "descalificados": []
 }
