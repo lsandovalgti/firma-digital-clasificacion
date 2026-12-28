@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-28T02:08Z",
+  "generado": "2026-12-28T02:35Z",
   "hitoActual": "01-autenticacion",
   "hitos": [
     "01-autenticacion",
@@ -38,7 +38,7 @@
       "hitos": [
         {
           "hito": "01-autenticacion",
-          "estado": "no_evaluable",
+          "estado": "descalificada",
           "nota": null
         },
         {
@@ -124,11 +124,10 @@
       ]
     }
   ],
-  "sinEvaluable": [
+  "sinEvaluable": [],
+  "descalificados": [
     {
-      "id": "LIMPIA-01",
-      "ultimoHito": "01-autenticacion"
+      "id": "LIMPIA-01"
     }
-  ],
-  "descalificados": []
+  ]
 }
