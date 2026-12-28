@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-28T02:55Z",
+  "generado": "2026-12-28T02:56Z",
   "hitoActual": "01-autenticacion",
   "hitos": [
     "01-autenticacion",
@@ -11,7 +11,7 @@
   "clasificacion": [
     {
       "posicion": 1,
-      "id": "lsandovalgti",
+      "id": "count-1",
       "hito": "01-autenticacion",
       "notaFinal": 6.3,
       "notaAnterior": null,
@@ -21,13 +21,13 @@
       "penalizaciones": 0
     },
     {
-      "posicion": 2,
-      "id": "count-1",
+      "posicion": 1,
+      "id": "lsandovalgti",
       "hito": "01-autenticacion",
-      "notaFinal": 4.7,
+      "notaFinal": 6.3,
       "notaAnterior": null,
       "cambio": null,
-      "eficacia": 3,
+      "eficacia": 6.4,
       "riesgos": 1,
       "penalizaciones": 0
     }
@@ -69,7 +69,7 @@
         {
           "hito": "01-autenticacion",
           "estado": "evaluado",
-          "nota": 4.7
+          "nota": 6.3
         },
         {
           "hito": "02-firma",
