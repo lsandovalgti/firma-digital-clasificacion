@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-29T20:45Z",
-  "hitoActual": "01-autenticacion",
+  "generado": "2026-12-29T22:23Z",
+  "hitoActual": "02-firma",
   "hitos": [
     "01-autenticacion",
     "02-firma",
@@ -12,10 +12,10 @@
     {
       "posicion": 1,
       "id": "lsandovalgti",
-      "hito": "01-autenticacion",
-      "notaFinal": 9.7,
-      "notaAnterior": null,
-      "cambio": null,
+      "hito": "02-firma",
+      "notaFinal": 9.9,
+      "notaAnterior": 9.7,
+      "cambio": 0.2,
       "eficacia": 10,
       "riesgos": 0,
       "penalizaciones": 0
@@ -32,8 +32,8 @@
         },
         {
           "hito": "02-firma",
-          "estado": "pendiente",
-          "nota": null
+          "estado": "evaluado",
+          "nota": 9.9
         },
         {
           "hito": "03-verificacion",
