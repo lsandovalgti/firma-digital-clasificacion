@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-29T22:55Z",
-  "hitoActual": "04-code-review",
+  "generado": "2026-12-29T23:11Z",
+  "hitoActual": "05-entrega-final",
   "hitos": [
     "01-autenticacion",
     "02-firma",
@@ -12,11 +12,11 @@
     {
       "posicion": 1,
       "id": "lsandovalgti",
-      "hito": "04-code-review",
-      "notaFinal": 8.9,
-      "notaAnterior": 9.8,
-      "cambio": -0.9,
-      "eficacia": 7.8,
+      "hito": "05-entrega-final",
+      "notaFinal": 9.8,
+      "notaAnterior": 8.9,
+      "cambio": 0.9,
+      "eficacia": 10,
       "riesgos": 0,
       "penalizaciones": 0
     }
@@ -47,8 +47,8 @@
         },
         {
           "hito": "05-entrega-final",
-          "estado": "pendiente",
-          "nota": null
+          "estado": "evaluado",
+          "nota": 9.8
         }
       ]
     }
