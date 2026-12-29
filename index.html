@@ -25,7 +25,6 @@
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
   .pos { font-weight:700; }
   .pos.top { color:var(--acc); }
-  .delta-up { color:var(--ok); } .delta-down { color:var(--warn); }
   .steps { display:flex; gap:4px; }
   .step { width:44px; height:26px; border-radius:6px; background:var(--pend); color:#fff; font-size:12px; display:flex; align-items:center; justify-content:center; font-weight:600; }
   .step.evaluado { background:var(--ok); }
@@ -88,12 +87,6 @@
   function nota(v) {
     return typeof v === "number" ? v.toFixed(1) : "—";
   }
-  function cambio(v) {
-    if (typeof v !== "number") return { texto: "—", clase: "" };
-    var s = (v > 0 ? "+" : "") + v.toFixed(1);
-    if (Math.abs(v) < 0.05) s = "0.0";
-    return { texto: s, clase: v > 0.04 ? "delta-up" : v < -0.04 ? "delta-down" : "" };
-  }
 
   function pintarClasificacion(datos, contenedor) {
     if (!datos.clasificacion || datos.clasificacion.length === 0) {
@@ -101,21 +94,20 @@
       return;
     }
     var tabla = el("table"), cabecera = el("tr");
-    var columnasNumericas = [3, 4, 5, 6, 7, 8];
-    ["Pos.", "Participante", "Hito", "Nota final", "Hito anterior", "Cambio", "Eficacia", "Riesgos", "Penal."].forEach(function (t, i) {
-      cabecera.appendChild(el("th", { "class": columnasNumericas.indexOf(i) >= 0 ? "num" : "" }, t));
+    var titulos = ["Pos.", "Participante"].concat(datos.hitos.map(function (h, i) {
+      return h + " (" + datos.puntosMaximos[i] + ")";
+    }), ["Total (" + datos.totalMaximo + ")", "Eficacia", "Riesgos", "Penal."]);
+    titulos.forEach(function (t, i) {
+      cabecera.appendChild(el("th", { "class": i >= 2 ? "num" : "" }, t));
     });
     var thead = el("thead"); thead.appendChild(cabecera); tabla.appendChild(thead);
     var tbody = el("tbody");
     datos.clasificacion.forEach(function (f) {
       var tr = el("tr");
-      var c = cambio(f.cambio);
       tr.appendChild(el("td", { "class": "pos" + (f.posicion === 1 ? " top" : "") }, f.posicion));
       tr.appendChild(el("td", null, f.id));
-      tr.appendChild(el("td", null, f.hito));
-      tr.appendChild(el("td", { "class": "num" }, nota(f.notaFinal)));
-      tr.appendChild(el("td", { "class": "num" }, nota(f.notaAnterior)));
-      tr.appendChild(el("td", { "class": "num " + c.clase }, c.texto));
+      f.puntos.forEach(function (v) { tr.appendChild(el("td", { "class": "num" }, nota(v))); });
+      tr.appendChild(el("td", { "class": "num pos" }, nota(f.total)));
       tr.appendChild(el("td", { "class": "num" }, nota(f.eficacia)));
       tr.appendChild(el("td", { "class": "num" }, f.riesgos > 0 ? "⚠ " + f.riesgos : "0"));
       tr.appendChild(el("td", { "class": "num" }, f.penalizaciones));
