@@ -96,7 +96,7 @@
     var tabla = el("table"), cabecera = el("tr");
     var titulos = ["Pos.", "Participante"].concat(datos.hitos.map(function (h, i) {
       return h + " (" + datos.puntosMaximos[i] + ")";
-    }), ["Total (" + datos.totalMaximo + ")", "Eficacia", "Riesgos", "Penal."]);
+    }), ["Pruebas (" + datos.puntosPruebas + ")", "Total (" + datos.totalMaximo + ")", "Eficacia", "Riesgos", "Penal."]);
     titulos.forEach(function (t, i) {
       cabecera.appendChild(el("th", { "class": i >= 2 ? "num" : "" }, t));
     });
@@ -107,6 +107,7 @@
       tr.appendChild(el("td", { "class": "pos" + (f.posicion === 1 ? " top" : "") }, f.posicion));
       tr.appendChild(el("td", null, f.id));
       f.puntos.forEach(function (v) { tr.appendChild(el("td", { "class": "num" }, nota(v))); });
+      tr.appendChild(el("td", { "class": "num" }, nota(f.pruebas)));
       tr.appendChild(el("td", { "class": "num pos" }, nota(f.total)));
       tr.appendChild(el("td", { "class": "num" }, nota(f.eficacia)));
       tr.appendChild(el("td", { "class": "num" }, f.riesgos > 0 ? "⚠ " + f.riesgos : "0"));
