@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-29T23:11Z",
+  "generado": "2026-12-30T00:12Z",
   "hitoActual": "05-entrega-final",
   "hitos": [
     "01-autenticacion",
@@ -8,15 +8,29 @@
     "04-code-review",
     "05-entrega-final"
   ],
+  "puntosMaximos": [
+    14,
+    21,
+    14,
+    14,
+    7
+  ],
+  "puntosPruebas": 30,
+  "totalMaximo": 100,
   "clasificacion": [
     {
       "posicion": 1,
       "id": "lsandovalgti",
-      "hito": "05-entrega-final",
-      "notaFinal": 9.8,
-      "notaAnterior": 8.9,
-      "cambio": 0.9,
-      "eficacia": 10,
+      "puntos": [
+        13.6,
+        20.8,
+        13.7,
+        12.5,
+        6.8
+      ],
+      "pruebas": 11.5,
+      "total": 78.9,
+      "eficacia": 9.6,
       "riesgos": 0,
       "penalizaciones": 0
     }
@@ -48,7 +62,7 @@
         {
           "hito": "05-entrega-final",
           "estado": "evaluado",
-          "nota": 9.8
+          "nota": 9.7
         }
       ]
     }
