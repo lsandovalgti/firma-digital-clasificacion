@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-30T00:54Z",
-  "hitoActual": "05-entrega-final",
+  "generado": "2026-12-30T01:02Z",
+  "hitoActual": null,
   "hitos": [
     "01-autenticacion",
     "02-firma",
@@ -17,56 +17,8 @@
   ],
   "puntosPruebas": 30,
   "totalMaximo": 100,
-  "clasificacion": [
-    {
-      "posicion": 1,
-      "id": "lsandovalgti",
-      "puntos": [
-        13.6,
-        20.8,
-        13.7,
-        12.5,
-        6.8
-      ],
-      "pruebas": 30,
-      "total": 97.4,
-      "eficacia": 9.6,
-      "riesgos": 0,
-      "penalizaciones": 0
-    }
-  ],
-  "avance": [
-    {
-      "id": "lsandovalgti",
-      "hitos": [
-        {
-          "hito": "01-autenticacion",
-          "estado": "evaluado",
-          "nota": 9.7
-        },
-        {
-          "hito": "02-firma",
-          "estado": "evaluado",
-          "nota": 9.9
-        },
-        {
-          "hito": "03-verificacion",
-          "estado": "evaluado",
-          "nota": 9.8
-        },
-        {
-          "hito": "04-code-review",
-          "estado": "evaluado",
-          "nota": 8.9
-        },
-        {
-          "hito": "05-entrega-final",
-          "estado": "evaluado",
-          "nota": 9.7
-        }
-      ]
-    }
-  ],
+  "clasificacion": [],
+  "avance": [],
   "sinEvaluable": [],
   "descalificados": []
 }
